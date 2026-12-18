@@ -16,12 +16,12 @@
                     <span class="fs-5">AI懂你，更懂美</span>
                 </p>
                 {% if user.is_authenticated %}
-                <a href="{% url 'generate_poster' %}" class="btn btn-light btn-lg px-5 rounded-pill fw-bold">
+                <a href="{% url 'generate_poster' %}" class="btn btn-light btn-lg px-5 rounded-pill fw-bold glow-border">
                     <i class="bi bi-magic"></i> 开始创作
                 </a>
                 {% else %}
                 <div class="d-flex justify-content-center gap-3">
-                    <a href="{% url 'register' %}" class="btn btn-light btn-lg px-5 rounded-pill fw-bold">
+                    <a href="{% url 'register' %}" class="btn btn-light btn-lg px-5 rounded-pill fw-bold glow-border">
                         <i class="bi bi-person-plus"></i> 免费使用
                     </a>
                     <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-4 rounded-pill">
@@ -62,9 +62,9 @@
         <p class="text-muted">三步搞定，从想法到成品只需几分钟</p>
     </div>
     
-    <div class="row g-4">
+    <div class="row g-4" data-stagger>
         <div class="col-md-4">
-            <div class="card h-100 text-center p-4 border-0">
+            <div class="card h-100 text-center p-4 border-0 reveal">
                 <div class="feature-icon">
                     <i class="bi bi-person-heart"></i>
                 </div>
@@ -73,7 +73,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card h-100 text-center p-4 border-0">
+            <div class="card h-100 text-center p-4 border-0 reveal">
                 <div class="feature-icon" style="background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%); transform: rotate(5deg);">
                     <i class="bi bi-stars" style="transform: rotate(-5deg);"></i>
                 </div>
@@ -82,7 +82,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card h-100 text-center p-4 border-0">
+            <div class="card h-100 text-center p-4 border-0 reveal">
                 <div class="feature-icon" style="background: linear-gradient(135deg, #A8E063 0%, #56AB2F 100%); transform: rotate(-3deg);">
                     <i class="bi bi-download" style="transform: rotate(3deg);"></i>
                 </div>
@@ -101,9 +101,9 @@
             <p class="text-muted">简单四步，轻松上手</p>
         </div>
         
-        <div class="row g-4">
+        <div class="row g-4" data-stagger>
             <div class="col-md-3">
-                <div class="step-card card h-100">
+                <div class="step-card card h-100 reveal">
                     <div class="step-number">1</div>
                     <div class="mt-3">
                         <i class="bi bi-sliders fs-1 text-warning mb-3 d-block"></i>
@@ -113,7 +113,7 @@
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="step-card card h-100">
+                <div class="step-card card h-100 reveal">
                     <div class="step-number" style="background: #4ECDC4;">2</div>
                     <div class="mt-3">
                         <i class="bi bi-input-cursor-text fs-1 text-info mb-3 d-block"></i>
@@ -123,7 +123,7 @@
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="step-card card h-100">
+                <div class="step-card card h-100 reveal">
                     <div class="step-number" style="background: #56AB2F;">3</div>
                     <div class="mt-3">
                         <i class="bi bi-magic fs-1 text-success mb-3 d-block"></i>
@@ -133,7 +133,7 @@
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="step-card card h-100">
+                <div class="step-card card h-100 reveal">
                     <div class="step-number" style="background: #764ba2;">4</div>
                     <div class="mt-3">
                         <i class="bi bi-check-circle fs-1 text-primary mb-3 d-block"></i>
@@ -153,30 +153,30 @@
         <p class="text-muted">无论你是个人还是商家，都能找到合适的用途</p>
     </div>
     
-    <div class="row g-3">
+    <div class="row g-3" data-stagger>
         <div class="col-6 col-md-3">
-            <div class="card text-center p-3 h-100 border-0" style="background: #FFF5E6;">
+            <div class="card text-center p-3 h-100 border-0 reveal" style="background: #FFF5E6;">
                 <i class="bi bi-shop fs-2 text-warning mb-2"></i>
                 <h6 class="fw-bold mb-1">促销宣传</h6>
                 <p class="text-muted small mb-0">打折、满减、限时活动</p>
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div class="card text-center p-3 h-100 border-0" style="background: #E6F7FF;">
+            <div class="card text-center p-3 h-100 border-0 reveal" style="background: #E6F7FF;">
                 <i class="bi bi-calendar-event fs-2 text-info mb-2"></i>
                 <h6 class="fw-bold mb-1">活动邀约</h6>
                 <p class="text-muted small mb-0">聚会、展览、演出预告</p>
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div class="card text-center p-3 h-100 border-0" style="background: #F0FFE6;">
+            <div class="card text-center p-3 h-100 border-0 reveal" style="background: #F0FFE6;">
                 <i class="bi bi-emoji-smile fs-2 text-success mb-2"></i>
                 <h6 class="fw-bold mb-1">节日祝福</h6>
                 <p class="text-muted small mb-0">新年、中秋、生日贺卡</p>
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div class="card text-center p-3 h-100 border-0" style="background: #F3E6FF;">
+            <div class="card text-center p-3 h-100 border-0 reveal" style="background: #F3E6FF;">
                 <i class="bi bi-share fs-2 text-primary mb-2"></i>
                 <h6 class="fw-bold mb-1">社交分享</h6>
                 <p class="text-muted small mb-0">朋友圈、小红书封面</p>
@@ -198,14 +198,14 @@
         </a>
     </div>
     
-    <div class="row g-4">
+    <div class="row g-4" data-stagger>
         {% for project in user.poster_projects.all|slice:":4" %}
         <div class="col-md-3">
-            <div class="card h-100 poster-card overflow-hidden">
+            <div class="card h-100 poster-card overflow-hidden tilt-card reveal">
                 {% if project.final_poster %}
                 <div class="position-relative">
-                    <img src="{{ project.final_poster.url }}" class="card-img-top" alt="{{ project.title }}" style="height: 200px; object-fit: cover;">
-                    <div class="position-absolute bottom-0 start-0 end-0 p-2" style="background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);">
+                    <a href="{% url 'poster_detail' project.id %}" class="d-block"><img src="{{ project.final_poster.url }}" class="card-img-top" alt="{{ project.title }}" style="height: 200px; object-fit: cover; view-transition-name: poster-img-{{ project.id }};"></a>
+                    <div class="position-absolute bottom-0 start-0 end-0 p-2" style="background: linear-gradient(to top, rgba(0,0,0,0.6), transparent); pointer-events: none;">
                         <small class="text-white">{{ project.created_at|date:"m月d日" }}</small>
                     </div>
                 </div>
@@ -247,7 +247,7 @@
             <p class="lead mb-4 text-white opacity-90">现在注册，免费体验智能海报生成服务</p>
             {% if not user.is_authenticated %}
             <div class="d-flex justify-content-center gap-3">
-                <a href="{% url 'register' %}" class="btn btn-light btn-lg px-5 rounded-pill fw-bold">
+                <a href="{% url 'register' %}" class="btn btn-light btn-lg px-5 rounded-pill fw-bold glow-border">
                     立即注册
                 </a>
                 <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-4 rounded-pill">
@@ -255,7 +255,7 @@
                 </a>
             </div>
             {% else %}
-            <a href="{% url 'generate_poster' %}" class="btn btn-light btn-lg px-5 rounded-pill fw-bold">
+            <a href="{% url 'generate_poster' %}" class="btn btn-light btn-lg px-5 rounded-pill fw-bold glow-border">
                 <i class="bi bi-magic"></i> 开始创作
             </a>
             {% endif %}
@@ -271,9 +271,9 @@
     <div class="text-center mb-4">
         <h2 class="fw-bold">用户怎么说</h2>
     </div>
-    <div class="row g-4">
+    <div class="row g-4" data-stagger>
         <div class="col-md-4">
-            <div class="card h-100 p-4 border-0" style="background: #f8f9fa;">
+            <div class="card h-100 p-4 border-0 reveal" style="background: #f8f9fa;">
                 <div class="d-flex align-items-center mb-3">
                     <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
                         <span class="fw-bold text-white">小</span>
@@ -294,7 +294,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card h-100 p-4 border-0" style="background: #f8f9fa;">
+            <div class="card h-100 p-4 border-0 reveal" style="background: #f8f9fa;">
                 <div class="d-flex align-items-center mb-3">
                     <div class="rounded-circle bg-info d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
                         <span class="fw-bold text-white">L</span>
@@ -315,7 +315,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card h-100 p-4 border-0" style="background: #f8f9fa;">
+            <div class="card h-100 p-4 border-0 reveal" style="background: #f8f9fa;">
                 <div class="d-flex align-items-center mb-3">
                     <div class="rounded-circle bg-success d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
                         <span class="fw-bold text-white">张</span>

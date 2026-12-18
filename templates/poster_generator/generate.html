@@ -80,13 +80,15 @@
                             </div>
                         </div>
                         
-                        <div class="mb-3" id="customCopyField" style="display: none;">
-                            <label class="form-label">自定义文案</label>
-                            {{ form.custom_copy }}
+                        <div class="mb-3 morph-field" id="customCopyField">
+                            <div class="morph-inner">
+                                <label class="form-label">自定义文案</label>
+                                {{ form.custom_copy }}
+                            </div>
                         </div>
                         
                         <div class="d-grid">
-                            <button type="submit" class="btn btn-primary btn-lg" id="generateBtn">
+                            <button type="submit" class="btn btn-primary btn-lg glow-border" id="generateBtn">
                                 <i class="bi bi-magic"></i> 开始生成
                             </button>
                         </div>
@@ -148,15 +150,28 @@
 
 {% block extra_js %}
 <script>
-    // 显示/隐藏自定义文案输入框
+    // 自定义文案输入框流体展开/收起（Fluid Morph）
     document.getElementById('id_use_custom_copy').addEventListener('change', function() {
-        const field = document.getElementById('customCopyField');
-        field.style.display = this.checked ? 'block' : 'none';
+        document.getElementById('customCopyField').classList.toggle('open', this.checked);
     });
-    
-    // 表单提交时显示加载遮罩
-    document.getElementById('generateForm').addEventListener('submit', function() {
-        document.getElementById('loadingOverlay').classList.add('active');
-    });
+
+    // 提交时按钮先形变为胶囊加载态，再真正提交并显示遮罩（Fluid Morph）
+    (function () {
+        const form = document.getElementById('generateForm');
+        const btn = document.getElementById('generateBtn');
+        let morphing = false;
+        form.addEventListener('submit', function (e) {
+            if (morphing) return;
+            if (!form.checkValidity()) return;
+            e.preventDefault();
+            morphing = true;
+            btn.classList.add('morphing');
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>AI 创作中…';
+            setTimeout(function () {
+                document.getElementById('loadingOverlay').classList.add('active');
+                form.submit();
+            }, 500);
+        });
+    })();
 </script>
 {% endblock %}

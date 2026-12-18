@@ -46,15 +46,15 @@
     </div>
 
     <!-- 海报网格 -->
-    <div class="row g-4">
+    <div class="row g-4" data-stagger>
         {% for project in page_obj %}
         <div class="col-md-4 col-lg-3">
-            <div class="card h-100 poster-card">
+            <div class="card h-100 poster-card tilt-card reveal">
                 <div class="position-relative">
                     {% if project.final_poster %}
-                    <img src="{{ project.final_poster.url }}" class="card-img-top" alt="{{ project.title }}" style="height: 200px; object-fit: cover;">
+                    <a href="{% url 'poster_detail' project.id %}" class="d-block"><img src="{{ project.final_poster.url }}" class="card-img-top" alt="{{ project.title }}" style="height: 200px; object-fit: cover; view-transition-name: poster-img-{{ project.id }};"></a>
                     {% elif project.generated_image %}
-                    <img src="{{ project.generated_image.url }}" class="card-img-top" alt="{{ project.title }}" style="height: 200px; object-fit: cover;">
+                    <a href="{% url 'poster_detail' project.id %}" class="d-block"><img src="{{ project.generated_image.url }}" class="card-img-top" alt="{{ project.title }}" style="height: 200px; object-fit: cover; view-transition-name: poster-img-{{ project.id }};"></a>
                     {% else %}
                     <div class="bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
                         <div class="text-center">

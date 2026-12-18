@@ -21,9 +21,9 @@
                 </div>
                 <div class="card-body text-center p-0">
                     {% if project.final_poster %}
-                    <img src="{{ project.final_poster.url }}" class="img-fluid" alt="{{ project.title }}" style="max-height: 800px;">
+                    <img src="{{ project.final_poster.url }}" class="img-fluid" alt="{{ project.title }}" style="max-height: 800px; view-transition-name: poster-img-{{ project.id }};">
                     {% elif project.generated_image %}
-                    <img src="{{ project.generated_image.url }}" class="img-fluid" alt="{{ project.title }}" style="max-height: 800px;">
+                    <img src="{{ project.generated_image.url }}" class="img-fluid" alt="{{ project.title }}" style="max-height: 800px; view-transition-name: poster-img-{{ project.id }};">
                     <div class="alert alert-info m-3">
                         <i class="bi bi-info-circle"></i> 正在进行海报合成
                     </div>
@@ -99,7 +99,7 @@
                 </div>
                 <div class="card-body">
                     <div class="text-center mb-3">
-                        <h3 class="mb-0">{{ project.quality_score|floatformat:1 }} <small class="text-muted fs-6">/ 100</small></h3>
+                        <h3 class="mb-0"><span data-count="{{ project.quality_score|floatformat:1 }}" data-decimals="1">{{ project.quality_score|floatformat:1 }}</span> <small class="text-muted fs-6">/ 100</small></h3>
                         <span class="badge bg-success">{{ quality_detail.level }}</span>
                     </div>
                     {% for key, value in quality_detail.metrics.items %}

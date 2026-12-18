@@ -64,35 +64,35 @@
             <h4 class="mb-4"><i class="bi bi-graph-up"></i> 用户画像分析报告</h4>
             
             <!-- 统计卡片 -->
-            <div class="row mb-4">
+            <div class="row mb-4" data-stagger>
                 <div class="col-md-3">
-                    <div class="card bg-primary text-white">
+                    <div class="card bg-primary text-white magnetic reveal">
                         <div class="card-body text-center">
-                            <h3>{{ profile.generation_count }}</h3>
+                            <h3 data-count="{{ profile.generation_count }}">{{ profile.generation_count }}</h3>
                             <p class="mb-0">总生成次数</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <div class="card bg-success text-white">
+                    <div class="card bg-success text-white magnetic reveal">
                         <div class="card-body text-center">
-                            <h3>{{ profile.satisfaction_score|floatformat:1 }}</h3>
+                            <h3 data-count="{{ profile.satisfaction_score|floatformat:1 }}" data-decimals="1">{{ profile.satisfaction_score|floatformat:1 }}</h3>
                             <p class="mb-0">平均满意度</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <div class="card bg-info text-white">
+                    <div class="card bg-info text-white magnetic reveal">
                         <div class="card-body text-center">
-                            <h3>{{ action_counts.generate|default:"0" }}</h3>
+                            <h3 data-count="{{ action_counts.generate|default:'0' }}">{{ action_counts.generate|default:"0" }}</h3>
                             <p class="mb-0">生成操作</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <div class="card bg-warning text-white">
+                    <div class="card bg-warning text-white magnetic reveal">
                         <div class="card-body text-center">
-                            <h3>{{ action_counts.feedback|default:"0" }}</h3>
+                            <h3 data-count="{{ action_counts.feedback|default:'0' }}">{{ action_counts.feedback|default:"0" }}</h3>
                             <p class="mb-0">反馈次数</p>
                         </div>
                     </div>
